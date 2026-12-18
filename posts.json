@@ -1,0 +1,29 @@
+[
+  {
+    "tipo": "race",
+    "fecha": "6 dic 2026",
+    "titulo": "Verstappen se lleva el final",
+    "resumen": "El título fue la historia de Antonelli, pero la última carrera todavía tenía una sorpresa.",
+    "texto": "Isack Hadjar salió desde la pole, pero la victoria fue para Max Verstappen. Partiendo desde el cuarto lugar, pasó a Oscar Piastri en la penúltima vuelta. Piastri terminó segundo y Antonelli tercero. Una forma increíble de cerrar el año.",
+    "color": "#6f93ff",
+    "icono": "flag"
+  },
+  {
+    "tipo": "season",
+    "fecha": "2026",
+    "titulo": "Kimi, campeón del mundo a los 20",
+    "resumen": "Un nombre nuevo en el trofeo y el campeón más joven que ha tenido este deporte.",
+    "texto": "Andrea Kimi Antonelli terminó con 442 puntos y 10 victorias, 101 puntos por delante de Verstappen. Mercedes también se llevó el título de constructores, en el primer año del nuevo reglamento.",
+    "color": "#2ee6c5",
+    "icono": "trophy"
+  },
+  {
+    "tipo": "season",
+    "fecha": "2026",
+    "titulo": "Un punto. Solo uno.",
+    "resumen": "Red Bull y McLaren pelearon por el tercer puesto hasta después de la bandera.",
+    "texto": "Una sanción de cinco segundos a Lando Norris en Abu Dabi cambió las cuentas: Red Bull terminó con 485 puntos y McLaren con 484. Por eso cada posición importa.",
+    "color": "#ff8a1f",
+    "icono": "car"
+  }
+]

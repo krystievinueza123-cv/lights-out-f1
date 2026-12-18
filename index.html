@@ -73,7 +73,7 @@ h1{font:italic 800 clamp(54px,10vw,112px)/.9 'Barlow Condensed',Impact,sans-seri
 <div>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <h1>Vida a<br><span>todo gas</span></h1>
-<p>Hola, soy Krys. Aquí escribo sobre la Fórmula 1: las carreras, el drama, los pilotos y todo lo que me encanta de este deporte.</p>
+<p>Hola, soy Krys. Aquí escribo sobre la Fórmula 1: las carreras, el drama, los pilotos y todo lo que me encanta de este deporte. Publico algo nuevo cada semana.</p>
 </div>
 <svg class="herocar" viewBox="0 0 300 90" role="img" aria-label="Ilustración de un monoplaza de Fórmula 1"><use href="#car"/></svg>
 </header>
@@ -93,15 +93,8 @@ article h3{font-size:32px;margin:8px 0 10px}summary{cursor:pointer;color:var(--c
 </style>
 <main class="w">
 <section id="posts"><h2>Últimas publicaciones</h2>
-<div class="filters"><button data-f="all" aria-pressed="true">Todas</button><button data-f="race" aria-pressed="false">Carreras</button><button data-f="season" aria-pressed="false">Temporada</button></div>
-<div class="grid">
-<article data-t="race" style="--c:#6f93ff"><div class="art"><svg viewBox="0 0 100 100" aria-hidden="true" style="color:#fff"><use href="#flag"/></svg></div><div class="body"><small>Carrera · Abu Dabi · 6 dic 2026</small><h3>Verstappen se lleva el final</h3><p>El título fue la historia de Antonelli, pero la última carrera todavía tenía una sorpresa.</p>
-<details><summary>Leer publicación</summary><p>Isack Hadjar salió desde la pole, pero la victoria fue para Max Verstappen. Partiendo desde el cuarto lugar, pasó a Oscar Piastri en la penúltima vuelta. Piastri terminó segundo y Antonelli tercero. Una forma increíble de cerrar el año.</p></details></div></article>
-<article data-t="season" style="--c:#2ee6c5"><div class="art"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#trophy"/></svg></div><div class="body"><small>Temporada · Campeón</small><h3>Kimi, campeón del mundo a los 20</h3><p>Un nombre nuevo en el trofeo y el campeón más joven que ha tenido este deporte.</p>
-<details><summary>Leer publicación</summary><p>Andrea Kimi Antonelli terminó con 442 puntos y 10 victorias, 101 puntos por delante de Verstappen. Mercedes también se llevó el título de constructores, en el primer año del nuevo reglamento.</p></details></div></article>
-<article data-t="season" style="--c:#ff8a1f"><div class="art"><svg viewBox="0 0 300 90" aria-hidden="true" style="height:84px"><use href="#car"/></svg></div><div class="body"><small>Temporada · Equipos</small><h3>Un punto. Solo uno.</h3><p>Red Bull y McLaren pelearon por el tercer puesto hasta después de la bandera.</p>
-<details><summary>Leer publicación</summary><p>Una sanción de cinco segundos a Lando Norris en Abu Dabi cambió las cuentas: Red Bull terminó con 485 puntos y McLaren con 484. Por eso cada posición importa.</p></details></div></article>
-</div></section>
+<div class="filters" id="filters"></div>
+<div class="grid" id="postgrid"><p class="note">Cargando publicaciones…</p></div></section>
 
 <style>
 .stand{display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center}
@@ -124,14 +117,14 @@ td{padding:10px 6px;border-bottom:1px solid var(--line)}td:first-child{width:40p
 
 <style>
 .fav{background:var(--card);border:2px dashed var(--line);border-radius:6px;padding:20px;text-align:center}
-.fav svg{height:56px;width:auto;margin-bottom:10px}.fav h3{font-size:24px;color:var(--mut)}.fav p{margin-top:8px}
+.fav .pic{height:90px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}.fav svg{height:72px;width:auto}.fav img{height:90px;width:90px;object-fit:cover;border-radius:50%}.fav .big{font:italic 800 30px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--tx);margin:2px 0 8px}.fav h3{font-size:24px;color:var(--mut)}.fav p{margin-top:8px}
 footer{margin-top:70px;padding:26px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </style>
 <section id="favorites"><h2>Mi rincón</h2>
 <div class="grid">
-<div class="fav"><svg viewBox="0 0 110 80" style="color:#ff3b30" aria-hidden="true"><use href="#helmet"/></svg><h3>Mi piloto favorito</h3><p>Próximamente…</p></div>
-<div class="fav"><svg viewBox="0 0 110 80" style="color:#2ee6c5" aria-hidden="true"><use href="#helmet"/></svg><h3>Mi equipo favorito</h3><p>Próximamente…</p></div>
-<div class="fav"><svg viewBox="0 0 110 80" style="color:#ff8a1f" aria-hidden="true"><use href="#helmet"/></svg><h3>El momento que me enganchó</h3><p>Próximamente…</p></div>
+<div class="fav"><div class="pic"><svg viewBox="0 0 110 80" style="color:#e10600" aria-hidden="true"><use href="#helmet"/><text x="62" y="46" font-size="15" font-weight="800" fill="#fff" font-family="Barlow Condensed,sans-serif" text-anchor="middle" transform="translate(-6 18)">44</text></svg><img src="img/hamilton.jpg" alt="Lewis Hamilton" hidden onload="this.hidden=false;this.previousElementSibling.style.display='none'" onerror="this.remove()"></div><h3>Mi piloto favorito</h3><p class="big">Lewis Hamilton</p><p>Terminó 2026 en 5.º lugar con 283 puntos, en su equipo Ferrari.</p></div>
+<div class="fav"><div class="pic"><svg viewBox="0 0 300 90" style="color:#e10600;height:64px" aria-hidden="true"><use href="#car"/></svg></div><h3>Mi equipo favorito</h3><p class="big">Ferrari</p><p>Subcampeón de constructores 2026 con 545 puntos.</p></div>
+<div class="fav"><div class="pic"><svg viewBox="0 0 100 100" style="color:#ff8a1f" aria-hidden="true"><use href="#flag"/></svg></div><h3>Lo que más me gusta</h3><p>Cada semana escribo aquí algo nuevo sobre la F1: carreras, pilotos y todo lo que me apasiona.</p></div>
 </div></section>
 </main>
 <footer><div class="w">Lights Out · Un blog de fan hecho por Krys. No está afiliado a la Fórmula 1, la FIA ni a ningún equipo. Ilustraciones originales.</div></footer>
@@ -141,8 +134,30 @@ c:[["Mercedes",736],["Ferrari",545],["Red Bull",485],["McLaren",484],["Racing Bu
 const show=k=>tb.innerHTML=S[k].map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${r[1]} pts</td></tr>`).join('');
 const press=(sel,b)=>document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{press('[data-s]',b);show(b.dataset.s)});
-document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{press('[data-f]',b);document.querySelectorAll('article').forEach(a=>a.hidden=b.dataset.f!=='all'&&a.dataset.t!==b.dataset.f)});
 show('d');
+
+const ICONS={flag:["0 0 100 100","#fff"],trophy:["0 0 100 100",""],car:["0 0 300 90",""],helmet:["0 0 110 80",""]};
+const TYPES={race:"Carreras",season:"Temporada",weekly:"Semanal"};
+const NS="http://www.w3.org/2000/svg";
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function card(p){
+ const a=mk("article");a.dataset.t=p.tipo;a.style.setProperty("--c",p.color||"#ff3b30");
+ const art=mk("div","art"),ic=ICONS[p.icono]||ICONS.flag,svg=document.createElementNS(NS,"svg");
+ svg.setAttribute("viewBox",ic[0]);svg.setAttribute("aria-hidden","true");if(ic[1])svg.style.color=ic[1];
+ if(p.icono==="car")svg.style.height="84px";
+ const u=document.createElementNS(NS,"use");u.setAttribute("href","#"+(p.icono||"flag"));svg.appendChild(u);art.appendChild(svg);
+ const b=mk("div","body");b.append(mk("small","",(TYPES[p.tipo]||"Blog")+" · "+p.fecha),mk("h3","",p.titulo),mk("p","",p.resumen));
+ const d=mk("details"),sm=mk("summary","","Leer publicación");d.appendChild(sm);
+ String(p.texto).split("\n\n").forEach(t=>d.appendChild(mk("p","",t)));
+ b.appendChild(d);a.append(art,b);return a;
+}
+function render(list){
+ const g=postgrid,f=filters;g.textContent="";list.forEach(p=>g.appendChild(card(p)));
+ const kinds=["all",...new Set(list.map(p=>p.tipo))];
+ kinds.forEach((k,i)=>{const b=mk("button","",k==="all"?"Todas":(TYPES[k]||k));b.dataset.f=k;b.setAttribute("aria-pressed",i===0);
+  b.onclick=()=>{press("#filters button",b);g.querySelectorAll("article").forEach(a=>a.hidden=k!=="all"&&a.dataset.t!==k)};f.appendChild(b)});
+}
+fetch("posts.json").then(r=>r.json()).then(render).catch(()=>{postgrid.innerHTML='<p class="note">No se pudieron cargar las publicaciones.</p>'});
 </script>
 </body>
 </html>
