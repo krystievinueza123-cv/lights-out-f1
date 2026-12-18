@@ -31,3 +31,7 @@ Sube tus fotos (propias o con licencia) a una carpeta `img` con estos nombres y 
 - `img/ferrari.jpg`
 
 Mientras no existan, se ven las ilustraciones.
+
+## Mi rincón
+
+El texto de las tres tarjetas (Hamilton, Ferrari y los motores) está en `rincon.json`. Cada tarjeta tiene `secciones` con un `titulo` y un `texto`. Para cambiar algo, edita el texto entre comillas; para añadir una sección, copia un bloque `{ "titulo": ..., "texto": ... }`. Las secciones "Lo que me gusta..." y "Por qué me enganchan" son borradores: cámbialas por tus propias palabras.

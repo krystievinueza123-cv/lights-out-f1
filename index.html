@@ -38,11 +38,7 @@
 </svg></div></section>
 
 <section id="favorites"><h2>Mi rincón</h2>
-<div class="grid">
-<div class="fav"><div class="pic"><svg viewBox="0 0 110 80" style="color:#e10600" aria-hidden="true"><use href="sprite.svg#helmet"/><text x="26" y="42" font-size="17" font-weight="800" fill="#fff" font-family="Barlow Condensed,sans-serif" text-anchor="middle">44</text></svg><img src="img/hamilton.jpg" alt="Lewis Hamilton" hidden onload="this.hidden=false;this.previousElementSibling.style.display='none'" onerror="this.remove()"></div><h3>Mi piloto favorito</h3><p class="big">Lewis Hamilton</p><p>Terminó 2026 en 5.º lugar con 283 puntos, en su equipo Ferrari.</p></div>
-<div class="fav"><div class="pic"><svg class="wide" viewBox="0 0 400 120" aria-hidden="true"><use href="sprite.svg#car"/></svg><img src="img/ferrari.jpg" alt="Ferrari" hidden onload="this.hidden=false;this.previousElementSibling.style.display='none'" onerror="this.remove()"></div><h3>Mi equipo favorito</h3><p class="big">Ferrari</p><p>Subcampeón de constructores 2026 con 545 puntos.</p></div>
-<div class="fav"><div class="pic"><svg viewBox="0 0 240 190" style="color:#e10600" aria-hidden="true"><use href="sprite.svg#engine"/></svg></div><h3>Lo que más me enganchó</h3><p class="big">Los motores</p><p>Lo que más me enganchó de la F1.</p></div>
-</div></section>
+<div class="grid" id="favgrid"><p class="note">Cargando…</p></div></section>
 </main>
 <footer><div class="w">Lights Out · Un blog de fan hecho por Krys. No está afiliado a la Fórmula 1, la FIA ni a ningún equipo. Ilustraciones originales.</div></footer>
 <script src="app.js"></script>
@@ -65,6 +61,25 @@ fetch("posts.json").then(r=>r.json()).then(list=>{
   b.onclick=()=>{press("#filters button",b);postgrid.querySelectorAll("article").forEach(a=>a.hidden=k!=="all"&&a.dataset.t!==k)};filters.appendChild(b)});
 }).catch(()=>{postgrid.innerHTML='<p class="note">No se pudieron cargar las publicaciones.</p>'});
 fetch("semanal.json").then(r=>r.json()).then(l=>{if(l.length)weeklyline.textContent="Lo último: "+l[0].titulo+" ("+l[0].fecha+")"}).catch(()=>{});
+
+function favPic(p){
+ const box=mk("div","pic"),svg=icon(p.pic);svg.style.color=p.color||"#e10600";
+ if(p.pic==="car")svg.setAttribute("class","wide");
+ if(p.pic==="helmet"){const t=document.createElementNS(NS,"text");t.setAttribute("x","26");t.setAttribute("y","42");t.setAttribute("font-size","17");t.setAttribute("font-weight","800");t.setAttribute("fill","#fff");t.setAttribute("font-family","Barlow Condensed,sans-serif");t.setAttribute("text-anchor","middle");t.textContent="44";svg.appendChild(t)}
+ box.appendChild(svg);
+ if(p.foto){const im=document.createElement("img");im.src=p.foto;im.alt=p.nombre;im.hidden=true;im.onload=()=>{im.hidden=false;svg.style.display="none"};im.onerror=()=>im.remove();box.appendChild(im)}
+ return box;
+}
+fetch("rincon.json").then(r=>r.json()).then(list=>{
+ favgrid.textContent="";
+ list.forEach(p=>{
+  const c=mk("div","fav");c.append(favPic(p),mk("h3","",p.etiqueta),mk("p","big",p.nombre),mk("p","",p.resumen));
+  const d=mk("details");d.appendChild(mk("summary","","Abrir"));
+  const body=mk("div","favtxt");
+  p.secciones.forEach(x=>{body.appendChild(mk("h4","",x.titulo));paras(body,x.texto)});
+  d.appendChild(body);c.appendChild(d);favgrid.appendChild(c);
+ });
+}).catch(()=>{favgrid.innerHTML='<p class="note">No se pudo cargar esta sección.</p>'});
 </script>
 </body>
 </html>

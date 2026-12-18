@@ -1,0 +1,83 @@
+[
+  {
+    "etiqueta": "Mi piloto favorito",
+    "nombre": "Lewis Hamilton",
+    "resumen": "Siete veces campeón del mundo, ahora con Ferrari.",
+    "pic": "helmet",
+    "foto": "img/hamilton.jpg",
+    "color": "#e10600",
+    "secciones": [
+      {
+        "titulo": "Su historia",
+        "texto": "Lewis Carl Davidson Hamilton nació el 7 de enero de 1985 en Stevenage, Reino Unido. Empezó en el karting a los 8 años con un kart usado que le regaló su papá, Anthony, que trabajaba en varios empleos para apoyarlo. A los 10 años ya era campeón británico de karts.\n\nA los 13, Ron Dennis, jefe de McLaren, lo metió en su programa de jóvenes pilotos. Subió por las categorías de monoplazas, ganó la GP2 en su año de novato (2006) y debutó en la Fórmula 1 en 2007, a los 22 años."
+      },
+      {
+        "titulo": "Sus títulos",
+        "texto": "En su primera temporada terminó segundo. En 2008 se coronó campeón con McLaren, el más joven que había habido hasta ese momento. En 2013 se fue a Mercedes y ganó seis títulos más: 2014, 2015, 2017, 2018, 2019 y 2020.\n\nCon siete campeonatos igualó el récord de Michael Schumacher, y además tiene el récord de victorias, podios y pole positions de toda la historia."
+      },
+      {
+        "titulo": "Su salto a Ferrari",
+        "texto": "En febrero de 2024 anunció que correría para Ferrari desde 2025, junto a Charles Leclerc. Su primer año fue difícil: terminó 6.º y, por primera vez en su carrera, sin ningún podio en un gran premio. En 2026 subió al 5.º lugar con 283 puntos."
+      },
+      {
+        "titulo": "Más allá de la pista",
+        "texto": "Es el primer piloto negro que ha corrido en la Fórmula 1, y ha usado su voz para hablar del medio ambiente y en contra del racismo. El entonces príncipe Carlos lo nombró caballero, y también fue coproductor de la película F1."
+      },
+      {
+        "titulo": "Lo que me gusta de él",
+        "texto": "Que nunca se rinde. Pasó 2022 y 2023 sin ganar una carrera, algo que no le había pasado jamás, y aun así siguió peleando: en 2024 fue el primer piloto en ganar después de su carrera número 300.\n\nQue usa su fama para cosas que importan, no solo para ganar.\n\nQue se atrevió a cumplir un sueño enorme: correr de rojo con Ferrari."
+      }
+    ]
+  },
+  {
+    "etiqueta": "Mi equipo favorito",
+    "nombre": "Ferrari",
+    "resumen": "El equipo más antiguo y más ganador de la F1.",
+    "pic": "car",
+    "foto": "img/ferrari.jpg",
+    "color": "#e10600",
+    "secciones": [
+      {
+        "titulo": "Cómo empezó",
+        "texto": "Enzo Ferrari, nacido en Módena en 1898, fundó la Scuderia Ferrari el 16 de noviembre de 1929, al principio para correr con autos de Alfa Romeo. En 1947 creó la marca Ferrari, con autos propios.\n\n\"Scuderia\" significa \"establo\" en italiano, y al equipo se le conoce como el Caballo Rampante."
+      },
+      {
+        "titulo": "Sus récords",
+        "texto": "Ha corrido todos los campeonatos del mundo desde 1950. Tiene 16 títulos de constructores, el último en 2008, y 15 de pilotos.\n\nSu época dorada fue de 1999 a 2004: Michael Schumacher ganó cinco títulos seguidos (2000 a 2004) y el equipo se llevó el campeonato de constructores todos esos años."
+      },
+      {
+        "titulo": "Ferrari hoy",
+        "texto": "En 2026 fue subcampeón de constructores con 545 puntos, detrás de Mercedes. Sus pilotos son Lewis Hamilton (5.º, 283 puntos) y Charles Leclerc (6.º, 262 puntos). Además, los equipos Haas y Cadillac usan motores Ferrari."
+      },
+      {
+        "titulo": "Lo que me gusta de Ferrari",
+        "texto": "Que ha estado en la F1 desde la primera temporada y nunca se ha ido.\n\nQue sus aficionados, los tifosi, son de los más apasionados del deporte.\n\nQue el rojo de Ferrari es de lo primero que uno piensa cuando oye \"Fórmula 1\"."
+      }
+    ]
+  },
+  {
+    "etiqueta": "Lo que más me enganchó",
+    "nombre": "Los motores",
+    "resumen": "Pequeños, potentes e híbridos.",
+    "pic": "engine",
+    "color": "#e10600",
+    "secciones": [
+      {
+        "titulo": "Qué lleva un F1",
+        "texto": "Desde 2014 el corazón de un monoplaza es un motor V6 turbo de 1,6 litros, acompañado de un sistema híbrido eléctrico. Todo el conjunto se llama \"power unit\" (unidad de potencia)."
+      },
+      {
+        "titulo": "Lo que cambió en 2026",
+        "texto": "Fue el mayor cambio de motores desde 2014. Se eliminó el MGU-H, una pieza muy compleja que aprovechaba los gases de escape. El MGU-K, que recupera energía al frenar, pasó de unos 120 kW a unos 350 kW, y el motor de combustión baja a unos 400 kW: casi mitad y mitad entre combustión y electricidad.\n\nAdemás, el combustible pasó a ser 100 % sostenible."
+      },
+      {
+        "titulo": "Nuevos fabricantes",
+        "texto": "Como el sistema ahora es más sencillo y barato de desarrollar, llegaron Audi y Red Bull como fabricantes de motores."
+      },
+      {
+        "titulo": "Por qué me enganchan",
+        "texto": "Que un motor de solo 1,6 litros pueda dar más de 1.000 caballos de fuerza gastando menos combustible.\n\nQue cada cambio de reglas es un reto nuevo para los ingenieros, como el retraso del turbo que aparece sin el MGU-H."
+      }
+    ]
+  }
+]
