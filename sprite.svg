@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5d4d"/><stop offset=".45" stop-color="#d40f00"/><stop offset="1" stop-color="#650400"/></linearGradient>
+<linearGradient id="gBodyDk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a30b00"/><stop offset="1" stop-color="#3d0200"/></linearGradient>
+<linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34363c"/><stop offset="1" stop-color="#0c0d10"/></linearGradient>
+<linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e8ec"/><stop offset=".45" stop-color="#7d828c"/><stop offset=".7" stop-color="#c9ccd3"/><stop offset="1" stop-color="#5f636b"/></linearGradient>
+<linearGradient id="gCopper" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a3b12"/><stop offset=".5" stop-color="#e59a5b"/><stop offset="1" stop-color="#7a3b12"/></linearGradient>
+<radialGradient id="gRim" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#f6f7f9"/><stop offset=".55" stop-color="#9ea3ac"/><stop offset="1" stop-color="#4a4e56"/></radialGradient>
+<radialGradient id="gHelm" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#aeb2ba"/></radialGradient>
+<radialGradient id="gShadow"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs>
+
+<symbol id="car" viewBox="0 0 400 120">
+<ellipse cx="206" cy="106" rx="196" ry="8" fill="url(#gShadow)"/>
+<!-- alerón trasero -->
+<path d="M62 62 L60 70 L66 70 L68 60Z" fill="#15161a"/>
+<path d="M22 28 L62 28 L66 68 L26 68Z" fill="url(#gDark)"/>
+<path d="M26 34 L64 34 L64 41 L26 41Z" fill="url(#gBody)"/>
+<path d="M26 45 L65 45 L65 49 L26 49Z" fill="#d9dbe0"/>
+<path d="M26 54 L65 54 L65 57 L26 57Z" fill="#0b0b0d"/>
+<!-- carrocería -->
+<path d="M48 78 L64 62 L108 54 L150 44 L172 33 L188 33 L197 47 L234 50 L264 62 L318 76 L368 88 L372 95 L330 97 L250 93 L120 93 L60 91Z" fill="url(#gBody)"/>
+<path d="M118 62 L200 59 L248 69 L248 86 L118 88Z" fill="url(#gBodyDk)"/>
+<path d="M198 61 L224 63 L224 80 L198 80Z" fill="#050506"/>
+<path d="M150 44 L172 33 L188 33 L192 51 L150 51Z" fill="url(#gBodyDk)"/>
+<path d="M66 63 L150 47 L174 36" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M234 52 L264 63 L316 77 L362 88" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/>
+<!-- suelo -->
+<path d="M56 92 L334 96 L334 101 L56 98Z" fill="#0b0b0d"/>
+<!-- cabina: halo y casco -->
+<circle cx="208" cy="42" r="9.5" fill="url(#gHelm)"/>
+<path d="M200 38 Q210 33 217 40 L216 45 L203 46Z" fill="#14161a"/>
+<path d="M192 50 C198 30 224 28 238 54" fill="none" stroke="#2b2d33" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M226 32 L243 56" fill="none" stroke="#2b2d33" stroke-width="4" stroke-linecap="round"/>
+<!-- alerón delantero -->
+<path d="M324 97 L394 97 L396 101 L318 101Z" fill="url(#gDark)"/>
+<path d="M330 93 L392 93 L394 96 L326 96Z" fill="url(#gBody)"/>
+<path d="M388 86 L397 86 L398 103 L389 103Z" fill="url(#gBodyDk)"/>
+<!-- ruedas -->
+<circle cx="92" cy="80" r="24" fill="#09090b"/><circle cx="92" cy="80" r="18.5" fill="none" stroke="#2b2c31" stroke-width="2"/>
+<circle cx="92" cy="80" r="13" fill="url(#gRim)"/>
+<path d="M92 68.5v23M80.5 80h23M84 72l16 16M100 72l-16 16" stroke="#585c64" stroke-width="2"/>
+<circle cx="92" cy="80" r="4" fill="#2c2e33"/>
+<circle cx="312" cy="84" r="20" fill="#09090b"/><circle cx="312" cy="84" r="15.5" fill="none" stroke="#2b2c31" stroke-width="2"/>
+<circle cx="312" cy="84" r="11" fill="url(#gRim)"/>
+<path d="M312 74v20M302 84h20M305 77l14 14M319 77l-14 14" stroke="#585c64" stroke-width="1.8"/>
+<circle cx="312" cy="84" r="3.4" fill="#2c2e33"/>
+<text x="150" y="76" font-family="Barlow Condensed,Impact,sans-serif" font-size="17" font-weight="800" font-style="italic" fill="#fff" fill-opacity=".9">44</text>
+</symbol>
+
+<symbol id="engine" viewBox="0 0 240 190">
+<ellipse cx="120" cy="178" rx="92" ry="7" fill="url(#gShadow)"/>
+<path d="M30 70 C10 90 18 130 52 138" fill="none" stroke="url(#gCopper)" stroke-width="7" stroke-linecap="round"/>
+<path d="M210 70 C230 90 222 130 188 138" fill="none" stroke="url(#gCopper)" stroke-width="7" stroke-linecap="round"/>
+<g transform="rotate(-42 120 134)">
+<rect x="94" y="36" width="52" height="100" rx="5" fill="url(#gMetal)"/>
+<path d="M94 62h52M94 76h52M94 90h52M94 104h52M94 118h52" stroke="#555a62" stroke-width="2.2"/>
+<rect x="90" y="22" width="60" height="22" rx="5" fill="currentColor"/>
+<circle cx="104" cy="33" r="3.2" fill="#fff" fill-opacity=".8"/><circle cx="120" cy="33" r="3.2" fill="#fff" fill-opacity=".8"/><circle cx="136" cy="33" r="3.2" fill="#fff" fill-opacity=".8"/>
+</g>
+<g transform="rotate(42 120 134)">
+<rect x="94" y="36" width="52" height="100" rx="5" fill="url(#gMetal)"/>
+<path d="M94 62h52M94 76h52M94 90h52M94 104h52M94 118h52" stroke="#555a62" stroke-width="2.2"/>
+<rect x="90" y="22" width="60" height="22" rx="5" fill="currentColor"/>
+<circle cx="104" cy="33" r="3.2" fill="#fff" fill-opacity=".8"/><circle cx="120" cy="33" r="3.2" fill="#fff" fill-opacity=".8"/><circle cx="136" cy="33" r="3.2" fill="#fff" fill-opacity=".8"/>
+</g>
+<rect x="96" y="60" width="48" height="34" rx="10" fill="url(#gDark)"/>
+<circle cx="120" cy="40" r="22" fill="url(#gMetal)"/><circle cx="120" cy="40" r="14" fill="url(#gDark)"/>
+<path d="M120 28v24M108 40h24M111.5 31.5l17 17M128.5 31.5l-17 17" stroke="#9aa0a9" stroke-width="2"/>
+<circle cx="120" cy="40" r="4" fill="#d8dbe0"/>
+<rect x="66" y="128" width="108" height="42" rx="10" fill="url(#gMetal)"/>
+<path d="M70 168 H170 L162 180 H78Z" fill="url(#gDark)"/>
+<circle cx="120" cy="149" r="12" fill="url(#gDark)"/><circle cx="120" cy="149" r="5" fill="#c9ccd3"/>
+</symbol>
+
+<symbol id="helmet" viewBox="0 0 110 80">
+<ellipse cx="58" cy="74" rx="46" ry="4" fill="url(#gShadow)"/>
+<path d="M8 56 C6 22 38 6 62 6 C88 6 104 26 104 48 L104 62 L28 62 C16 62 9 60 8 56Z" fill="currentColor"/>
+<path d="M8 56 C6 22 38 6 62 6 C60 18 40 26 30 50 L28 62 C16 62 9 60 8 56Z" fill="#fff" fill-opacity=".16"/>
+<path d="M56 26 L104 26 L104 46 L50 46 C48 38 50 31 56 26Z" fill="#0c0e12"/>
+<path d="M60 29 L98 29" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+<path d="M8 51 L104 51 L104 55 L8 55Z" fill="#fff" fill-opacity=".9"/>
+</symbol>
+
+<symbol id="trophy" viewBox="0 0 100 100">
+<path d="M28 12 H72 V38 C72 54 62 62 50 62 C38 62 28 54 28 38Z" fill="currentColor"/>
+<path d="M32 14 H42 V40 C42 50 38 55 33 52 C30 48 30 44 30 38Z" fill="#fff" fill-opacity=".25"/>
+<path d="M28 18 H14 C14 40 22 46 32 48 M72 18 H86 C86 40 78 46 68 48" fill="none" stroke="currentColor" stroke-width="6"/>
+<rect x="44" y="62" width="12" height="16" fill="currentColor"/>
+<rect x="30" y="78" width="40" height="10" rx="3" fill="currentColor"/>
+</symbol>
+
+<symbol id="flag" viewBox="0 0 100 100">
+<rect x="14" y="8" width="5" height="86" rx="2" fill="#cfd2d8"/>
+<rect x="19" y="12" width="72" height="48" fill="#fff"/>
+<g fill="#0b0b0d">
+<rect x="19" y="12" width="12" height="12"/><rect x="43" y="12" width="12" height="12"/><rect x="67" y="12" width="12" height="12"/>
+<rect x="31" y="24" width="12" height="12"/><rect x="55" y="24" width="12" height="12"/><rect x="79" y="24" width="12" height="12"/>
+<rect x="19" y="36" width="12" height="12"/><rect x="43" y="36" width="12" height="12"/><rect x="67" y="36" width="12" height="12"/>
+<rect x="31" y="48" width="12" height="12"/><rect x="55" y="48" width="12" height="12"/><rect x="79" y="48" width="12" height="12"/>
+</g>
+</symbol>
+</svg>

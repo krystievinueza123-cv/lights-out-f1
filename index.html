@@ -5,159 +5,66 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lights Out — El blog de F1 de Krys</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0e0f12;--card:#17191e;--line:#2a2d35;--tx:#f3f1ec;--mut:#a5a8b1;--red:#ff3b30}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--tx);font:400 17px/1.6 Barlow,system-ui,sans-serif}
-h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;line-height:1}
-.w{max-width:1000px;margin:auto;padding:0 20px}h2{font:italic 800 42px/1 'Barlow Condensed',Impact,sans-serif;margin:64px 0 20px;text-transform:uppercase}
-a{color:inherit}button{font:600 15px Barlow,sans-serif;cursor:pointer}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- Ilustraciones originales reutilizables -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
-<symbol id="car" viewBox="0 0 300 90">
-<rect x="10" y="12" width="9" height="30" rx="2" fill="#ddd"/>
-<rect x="6" y="10" width="22" height="5" rx="2" fill="currentColor"/>
-<path d="M18 56 L70 46 L122 38 L150 32 L178 32 L204 42 L262 50 L288 55 L288 62 L18 62Z" fill="currentColor"/>
-<path d="M126 38 L150 32 L178 32 L190 38Z" fill="#000" opacity=".25"/>
-<circle cx="152" cy="27" r="8" fill="#f3f1ec"/>
-<path d="M140 30 Q152 14 168 30" fill="none" stroke="#ddd" stroke-width="3"/>
-<rect x="258" y="64" width="34" height="5" rx="2" fill="#ddd"/>
-<circle cx="68" cy="62" r="21" fill="#111"/><circle cx="68" cy="62" r="9" fill="#888"/>
-<circle cx="236" cy="62" r="18" fill="#111"/><circle cx="236" cy="62" r="8" fill="#888"/>
-</symbol>
-<symbol id="helmet" viewBox="0 0 110 80">
-<path d="M8 56 C6 22 38 6 62 6 C88 6 104 26 104 48 L104 62 L28 62 C16 62 9 60 8 56Z" fill="currentColor"/>
-<path d="M56 26 L104 26 L104 46 L50 46 C48 38 50 31 56 26Z" fill="#101216"/>
-<path d="M8 50 L104 50 L104 54 L8 54Z" fill="#fff" opacity=".85"/>
-</symbol>
-<symbol id="trophy" viewBox="0 0 100 100">
-<path d="M28 12 H72 V38 C72 54 62 62 50 62 C38 62 28 54 28 38Z" fill="currentColor"/>
-<path d="M28 18 H14 C14 40 22 46 32 48 M72 18 H86 C86 40 78 46 68 48" fill="none" stroke="currentColor" stroke-width="6"/>
-<rect x="44" y="62" width="12" height="16" fill="currentColor"/>
-<rect x="30" y="78" width="40" height="10" rx="3" fill="currentColor"/>
-</symbol>
-<symbol id="flag" viewBox="0 0 100 100">
-<rect x="14" y="10" width="6" height="82" fill="#ddd"/>
-<g id="chk"><rect x="20" y="10" width="14" height="14" fill="#fff"/><rect x="48" y="10" width="14" height="14" fill="#fff"/><rect x="76" y="10" width="14" height="14" fill="#fff"/>
-<rect x="34" y="24" width="14" height="14" fill="#fff"/><rect x="62" y="24" width="14" height="14" fill="#fff"/>
-<rect x="20" y="38" width="14" height="14" fill="#fff"/><rect x="48" y="38" width="14" height="14" fill="#fff"/><rect x="76" y="38" width="14" height="14" fill="#fff"/></g>
-<rect x="20" y="10" width="70" height="42" fill="none" stroke="#fff" stroke-width="2"/>
-<rect x="20" y="10" width="70" height="42" fill="#000" opacity=".0"/>
-</symbol>
-</defs>
-</svg>
-
-<style>
-nav{border-bottom:1px solid var(--line)}nav .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:16px;padding-bottom:16px}
-.logo{font:italic 800 26px 'Barlow Condensed',sans-serif;text-transform:uppercase}.logo b{color:var(--red)}
-nav a{text-decoration:none;margin-left:18px;color:var(--mut)}nav a:first-child{margin:0}
-.hero{padding:56px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center}
-@media(max-width:760px){.hero{grid-template-columns:1fr}}
-.lights{display:flex;gap:10px;margin-bottom:22px}
-.lights i{width:22px;height:22px;border-radius:50%;background:var(--red);animation:go 6s infinite}
-.lights i:nth-child(2){animation-delay:.3s}.lights i:nth-child(3){animation-delay:.6s}.lights i:nth-child(4){animation-delay:.9s}.lights i:nth-child(5){animation-delay:1.2s}
-@keyframes go{0%,70%{opacity:1}75%,100%{opacity:.15}}
-h1{font:italic 800 clamp(46px,8vw,92px)/.92 'Barlow Condensed',Impact,sans-serif}h1 span{color:var(--red)}
-.hero p{max-width:520px;color:var(--mut);margin-top:18px}
-.herocar{color:var(--red);filter:drop-shadow(0 18px 24px rgba(255,59,48,.25));animation:drive 4s ease-in-out infinite alternate}
-@keyframes drive{from{transform:translateX(-10px)}to{transform:translateX(10px)}}
-.kerb{height:12px;background:repeating-linear-gradient(115deg,var(--red) 0 34px,var(--tx) 34px 68px)}
-</style>
-<nav><div class="w"><div class="logo">Lights<b>Out</b></div><div><a href="#posts">Publicaciones</a><a href="#standings">Clasificación</a><a href="#favorites">Mi rincón</a></div></div></nav>
+<nav><div class="w"><a class="logo" href="index.html">Lights<b>Out</b></a><div><a href="#posts">Publicaciones</a><a href="#standings">Clasificación</a><a href="#favorites">Mi rincón</a><a href="semanal.html">Semana a semana</a></div></div></nav>
 <header class="w hero">
 <div>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <h1>No sé quién<br>sería <span>sin la F1</span></h1>
-<p>Hola, soy Krys. Aquí escribo sobre la Fórmula 1: las carreras, el drama, los pilotos y todo lo que me encanta de este deporte. Publico algo nuevo cada semana.</p>
+<p>Hola, soy Krys. Aquí escribo sobre la Fórmula 1: las carreras, el drama, los pilotos y todo lo que me encanta de este deporte.</p>
 </div>
-<svg class="herocar" viewBox="0 0 300 90" role="img" aria-label="Ilustración de un monoplaza de Fórmula 1"><use href="#car"/></svg>
+<div class="stage"><div class="lines"></div><svg viewBox="0 0 400 120" role="img" aria-label="Ilustración de un monoplaza de Fórmula 1"><use href="sprite.svg#car"/></svg></div>
 </header>
 <div class="kerb"></div>
-
-<style>
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.filters button,.tabs button{background:none;border:1px solid var(--line);color:var(--mut);padding:7px 16px;border-radius:30px}
-button[aria-pressed=true]{background:var(--tx)!important;color:var(--bg)!important;border-color:var(--tx)!important}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:start}
-article{background:var(--card);border-radius:6px;overflow:hidden;border-bottom:4px solid var(--c)}
-article .art{height:140px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 38%,#0e0f12),#0e0f12);color:var(--c)}
-article .art svg{height:96px;width:auto}
-article .body{padding:20px 22px 22px}
-article small{color:var(--mut);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
-article h3{font-size:32px;margin:8px 0 10px}summary{cursor:pointer;color:var(--c);font-weight:600;margin-top:10px}details p{margin-top:10px}
-</style>
 <main class="w">
 <section id="posts"><h2>Últimas publicaciones</h2>
 <div class="filters" id="filters"></div>
 <div class="grid" id="postgrid"><p class="note">Cargando publicaciones…</p></div></section>
 
-<style>
-.stand{display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center}
-@media(max-width:760px){.stand{grid-template-columns:1fr}}
-.tabs{display:flex;gap:8px;margin-bottom:14px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-td{padding:10px 6px;border-bottom:1px solid var(--line)}td:first-child{width:40px;font:italic 800 22px 'Barlow Condensed',sans-serif;color:var(--red)}td:last-child{text-align:right;font-weight:600}
-.note{color:var(--mut);font-size:13px;margin-top:10px}
-.track{width:100%;height:auto}
-</style>
+<section id="weekly"><h2>Semana a semana</h2>
+<div class="cta"><div><h3>Mi diario semanal</h3><p id="weeklyline">Cada semana escribo algo nuevo sobre la F1.</p></div><a class="btn" href="semanal.html">Ir al diario →</a></div></section>
+
 <section id="standings"><h2>Clasificación final 2026</h2>
 <div class="stand"><div>
 <div class="tabs"><button data-s="d" aria-pressed="true">Pilotos (top 10)</button><button data-s="c" aria-pressed="false">Equipos</button></div>
 <table><tbody id="tb"></tbody></table>
 <p class="note">Fuente: <a href="https://grandepremio.com/en/f1/f1-2026-final-standings-full-drivers-and-constructors-championships-after-abu-dhabi-gp/">Grande Prêmio</a>, tras el GP de Abu Dabi.</p></div>
 <svg class="track" viewBox="0 0 300 190" role="img" aria-label="Ilustración de un circuito">
-<path d="M40 120 C18 86 40 38 94 38 L190 38 C246 38 258 72 224 90 C192 106 214 130 252 124 C284 120 292 156 258 166 L84 166 C54 166 52 138 40 120Z" fill="none" stroke="#2a2d35" stroke-width="22" stroke-linejoin="round"/>
+<path d="M40 120 C18 86 40 38 94 38 L190 38 C246 38 258 72 224 90 C192 106 214 130 252 124 C284 120 292 156 258 166 L84 166 C54 166 52 138 40 120Z" fill="none" stroke="#25272d" stroke-width="22" stroke-linejoin="round"/>
 <path d="M40 120 C18 86 40 38 94 38 L190 38 C246 38 258 72 224 90 C192 106 214 130 252 124 C284 120 292 156 258 166 L84 166 C54 166 52 138 40 120Z" fill="none" stroke="#ff3b30" stroke-width="2" stroke-dasharray="6 7" stroke-linejoin="round"/>
 <rect x="132" y="27" width="5" height="22" fill="#fff"/><text x="146" y="22" fill="#a5a8b1" font-size="11" font-family="Barlow,sans-serif">META</text>
 </svg></div></section>
 
-<style>
-.fav{background:var(--card);border:2px dashed var(--line);border-radius:6px;padding:20px;text-align:center}
-.fav .pic{height:90px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}.fav svg{height:72px;width:auto}.fav img{height:90px;width:90px;object-fit:cover;border-radius:50%}.fav .big{font:italic 800 30px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--tx);margin:2px 0 8px}.fav h3{font-size:24px;color:var(--mut)}.fav p{margin-top:8px}
-footer{margin-top:70px;padding:26px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-</style>
 <section id="favorites"><h2>Mi rincón</h2>
 <div class="grid">
-<div class="fav"><div class="pic"><svg viewBox="0 0 110 80" style="color:#e10600" aria-hidden="true"><use href="#helmet"/><text x="62" y="46" font-size="15" font-weight="800" fill="#fff" font-family="Barlow Condensed,sans-serif" text-anchor="middle" transform="translate(-6 18)">44</text></svg><img src="img/hamilton.jpg" alt="Lewis Hamilton" hidden onload="this.hidden=false;this.previousElementSibling.style.display='none'" onerror="this.remove()"></div><h3>Mi piloto favorito</h3><p class="big">Lewis Hamilton</p><p>Terminó 2026 en 5.º lugar con 283 puntos, en su equipo Ferrari.</p></div>
-<div class="fav"><div class="pic"><svg viewBox="0 0 300 90" style="color:#e10600;height:64px" aria-hidden="true"><use href="#car"/></svg></div><h3>Mi equipo favorito</h3><p class="big">Ferrari</p><p>Subcampeón de constructores 2026 con 545 puntos.</p></div>
-<div class="fav"><div class="pic"><svg viewBox="0 0 100 100" style="color:#ff8a1f" aria-hidden="true"><use href="#flag"/></svg></div><h3>Lo que más me gusta</h3><p>Cada semana escribo aquí algo nuevo sobre la F1: carreras, pilotos y todo lo que me apasiona.</p></div>
+<div class="fav"><div class="pic"><svg viewBox="0 0 110 80" style="color:#e10600" aria-hidden="true"><use href="sprite.svg#helmet"/><text x="26" y="42" font-size="17" font-weight="800" fill="#fff" font-family="Barlow Condensed,sans-serif" text-anchor="middle">44</text></svg><img src="img/hamilton.jpg" alt="Lewis Hamilton" hidden onload="this.hidden=false;this.previousElementSibling.style.display='none'" onerror="this.remove()"></div><h3>Mi piloto favorito</h3><p class="big">Lewis Hamilton</p><p>Terminó 2026 en 5.º lugar con 283 puntos, en su equipo Ferrari.</p></div>
+<div class="fav"><div class="pic"><svg class="wide" viewBox="0 0 400 120" aria-hidden="true"><use href="sprite.svg#car"/></svg><img src="img/ferrari.jpg" alt="Ferrari" hidden onload="this.hidden=false;this.previousElementSibling.style.display='none'" onerror="this.remove()"></div><h3>Mi equipo favorito</h3><p class="big">Ferrari</p><p>Subcampeón de constructores 2026 con 545 puntos.</p></div>
+<div class="fav"><div class="pic"><svg viewBox="0 0 240 190" style="color:#e10600" aria-hidden="true"><use href="sprite.svg#engine"/></svg></div><h3>Lo que más me enganchó</h3><p class="big">Los motores</p><p>Lo que más me enganchó de la F1.</p></div>
 </div></section>
 </main>
 <footer><div class="w">Lights Out · Un blog de fan hecho por Krys. No está afiliado a la Fórmula 1, la FIA ni a ningún equipo. Ilustraciones originales.</div></footer>
+<script src="app.js"></script>
 <script>
 const S={d:[["Kimi Antonelli",442],["Max Verstappen",341],["George Russell",294],["Lando Norris",284],["Lewis Hamilton",283],["Charles Leclerc",262],["Oscar Piastri",200],["Isack Hadjar",130],["Liam Lawson",91],["Pierre Gasly",54]],
 c:[["Mercedes",736],["Ferrari",545],["Red Bull",485],["McLaren",484],["Racing Bulls",116],["Alpine",89],["Haas",32],["Audi",29],["Williams",16],["Aston Martin",7],["Cadillac",0]]};
 const show=k=>tb.innerHTML=S[k].map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${r[1]} pts</td></tr>`).join('');
-const press=(sel,b)=>document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{press('[data-s]',b);show(b.dataset.s)});
 show('d');
-
-const ICONS={flag:["0 0 100 100","#fff"],trophy:["0 0 100 100",""],car:["0 0 300 90",""],helmet:["0 0 110 80",""]};
-const TYPES={race:"Carreras",season:"Temporada",weekly:"Semanal"};
-const NS="http://www.w3.org/2000/svg";
-const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const TYPES={race:"Carreras",season:"Temporada"};
 function card(p){
  const a=mk("article");a.dataset.t=p.tipo;a.style.setProperty("--c",p.color||"#ff3b30");
- const art=mk("div","art"),ic=ICONS[p.icono]||ICONS.flag,svg=document.createElementNS(NS,"svg");
- svg.setAttribute("viewBox",ic[0]);svg.setAttribute("aria-hidden","true");if(ic[1])svg.style.color=ic[1];
- if(p.icono==="car")svg.style.height="84px";
- const u=document.createElementNS(NS,"use");u.setAttribute("href","#"+(p.icono||"flag"));svg.appendChild(u);art.appendChild(svg);
+ const art=mk("div","art");art.appendChild(icon(p.icono));
  const b=mk("div","body");b.append(mk("small","",(TYPES[p.tipo]||"Blog")+" · "+p.fecha),mk("h3","",p.titulo),mk("p","",p.resumen));
- const d=mk("details"),sm=mk("summary","","Leer publicación");d.appendChild(sm);
- String(p.texto).split("\n\n").forEach(t=>d.appendChild(mk("p","",t)));
- b.appendChild(d);a.append(art,b);return a;
+ const d=mk("details");d.appendChild(mk("summary","","Leer publicación"));paras(d,p.texto);b.appendChild(d);a.append(art,b);return a;
 }
-function render(list){
- const g=postgrid,f=filters;g.textContent="";list.forEach(p=>g.appendChild(card(p)));
- const kinds=["all",...new Set(list.map(p=>p.tipo))];
- kinds.forEach((k,i)=>{const b=mk("button","",k==="all"?"Todas":(TYPES[k]||k));b.dataset.f=k;b.setAttribute("aria-pressed",i===0);
-  b.onclick=()=>{press("#filters button",b);g.querySelectorAll("article").forEach(a=>a.hidden=k!=="all"&&a.dataset.t!==k)};f.appendChild(b)});
-}
-fetch("posts.json").then(r=>r.json()).then(render).catch(()=>{postgrid.innerHTML='<p class="note">No se pudieron cargar las publicaciones.</p>'});
+fetch("posts.json").then(r=>r.json()).then(list=>{
+ postgrid.textContent="";list.forEach(p=>postgrid.appendChild(card(p)));
+ ["all",...new Set(list.map(p=>p.tipo))].forEach((k,i)=>{const b=mk("button","",k==="all"?"Todas":(TYPES[k]||k));b.setAttribute("aria-pressed",i===0);
+  b.onclick=()=>{press("#filters button",b);postgrid.querySelectorAll("article").forEach(a=>a.hidden=k!=="all"&&a.dataset.t!==k)};filters.appendChild(b)});
+}).catch(()=>{postgrid.innerHTML='<p class="note">No se pudieron cargar las publicaciones.</p>'});
+fetch("semanal.json").then(r=>r.json()).then(l=>{if(l.length)weeklyline.textContent="Lo último: "+l[0].titulo+" ("+l[0].fecha+")"}).catch(()=>{});
 </script>
 </body>
 </html>

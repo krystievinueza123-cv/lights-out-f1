@@ -1,29 +1,33 @@
 # Lights Out — El blog de F1 de Krys
 
-## Cómo añadir una publicación cada semana
+## Entradas semanales (página "Semana a semana")
 
-1. En GitHub, abre `posts.json` y pulsa el lápiz (Edit).
-2. Copia este bloque y pégalo **justo después del primer `[`** (así queda la primera de la lista). Pon una coma después de su `}`:
+Se escriben en el archivo `semanal.json`. Cada semana:
+
+1. En GitHub abre `semanal.json` y pulsa el lápiz (Edit).
+2. Pega este bloque **justo después del primer `[`** (así la más nueva queda arriba) y deja una coma después de su `}` si ya hay otras entradas:
 
 ```json
   {
-    "tipo": "weekly",
     "fecha": "24 dic 2026",
     "titulo": "Título de la semana",
-    "resumen": "Una frase que invite a leer.",
-    "texto": "Primer párrafo.\n\nSegundo párrafo.",
-    "color": "#e10600",
-    "icono": "helmet"
+    "texto": "Primer párrafo.\n\nSegundo párrafo."
   },
 ```
 
-3. Pulsa **Commit changes**. En uno o dos minutos aparece en la página.
+3. Pulsa **Commit changes**. En uno o dos minutos aparece en `semanal.html`.
 
-- `tipo`: `race` (carreras), `season` (temporada) o `weekly` (semanal).
-- `icono`: `flag`, `trophy`, `car` o `helmet`.
-- Para separar párrafos dentro de `texto` escribe `\n\n`.
-- Usa siempre comillas dobles `"` y no olvides las comas entre bloques.
+Para separar párrafos escribe `\n\n`. Usa siempre comillas dobles `"` y comas entre bloques. Si es la primera entrada, el archivo queda así: `[ { ... } ]` (sin coma después de la última).
 
-## Foto de Hamilton
+## Publicaciones de la portada
 
-Sube una foto tuya o con licencia a una carpeta `img` con el nombre `hamilton.jpg`. La página la mostrará sola en "Mi rincón". Mientras no exista, se ve el casco dibujado.
+Están en `posts.json` (`tipo`: `race` o `season`; `icono`: `flag`, `trophy`, `car`, `helmet` o `engine`).
+
+## Fotos reales (Mi rincón)
+
+Sube tus fotos (propias o con licencia) a una carpeta `img` con estos nombres y la página las muestra sola:
+
+- `img/hamilton.jpg`
+- `img/ferrari.jpg`
+
+Mientras no existan, se ven las ilustraciones.

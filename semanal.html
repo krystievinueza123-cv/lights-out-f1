@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semana a semana — Lights Out</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="w"><a class="logo" href="index.html">Lights<b>Out</b></a><div><a href="index.html">← Inicio</a><a href="index.html#posts">Publicaciones</a><a href="index.html#favorites">Mi rincón</a></div></div></nav>
+<header class="w" style="padding-top:44px">
+<h1 style="font-size:clamp(46px,9vw,96px)">Semana <span>a semana</span></h1>
+<p style="max-width:560px;color:var(--mut);margin-top:16px">Mi diario de F1. Cada semana escribo aquí algo nuevo: lo que vi, lo que pienso y lo que me tiene pegada a la pantalla.</p>
+</header>
+<main class="w">
+<div id="entries" style="margin-top:36px"><p class="note">Cargando…</p></div>
+</main>
+<footer><div class="w">Lights Out · Un blog de fan hecho por Krys. No está afiliado a la Fórmula 1, la FIA ni a ningún equipo.</div></footer>
+<script src="app.js"></script>
+<script>
+fetch("semanal.json").then(r=>r.json()).then(list=>{
+ entries.textContent="";
+ if(!list.length){entries.appendChild(mk("div","empty","Aquí aparecerá mi primera entrada. ¡Pronto!"));return}
+ list.forEach(p=>{
+  const a=mk("article","entry");a.style.setProperty("--c",p.color||"#e10600");
+  const b=mk("div","body");b.append(mk("small","",p.fecha),mk("h3","",p.titulo));
+  const t=mk("div","txt");paras(t,p.texto);b.appendChild(t);a.appendChild(b);entries.appendChild(a);
+ });
+}).catch(()=>{entries.innerHTML='<p class="note">No se pudieron cargar las entradas.</p>'});
+</script>
+</body>
+</html>
