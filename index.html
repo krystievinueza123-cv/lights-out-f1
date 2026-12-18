@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lights Out — Krys's F1 Blog</title>
+<meta name="claude:search" content="A personal Formula 1 blog by Krys with posts about the 2026 season, final championship standings and a favorites corner. Readers filter and open posts and switch between driver and team tables. Dark racing style.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0f12;--card:#17191e;--line:#2a2d35;--tx:#f3f1ec;--mut:#a5a8b1;--red:#ff3b30}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.6 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;line-height:1}
+.w{max-width:1000px;margin:auto;padding:0 20px}h2{font:italic 800 42px/1 'Barlow Condensed',Impact,sans-serif;margin:64px 0 20px;text-transform:uppercase}
+a{color:inherit}button{font:600 15px Barlow,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+nav{border-bottom:1px solid var(--line)}nav .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:16px;padding-bottom:16px}
+.logo{font:italic 800 26px 'Barlow Condensed',sans-serif;text-transform:uppercase}.logo b{color:var(--red)}
+nav a{text-decoration:none;margin-left:18px;color:var(--mut)}nav a:first-child{margin:0}
+.hero{padding:64px 0 36px}.lights{display:flex;gap:10px;margin-bottom:22px}
+.lights i{width:22px;height:22px;border-radius:50%;background:var(--red);animation:go 6s infinite}
+.lights i:nth-child(2){animation-delay:.3s}.lights i:nth-child(3){animation-delay:.6s}.lights i:nth-child(4){animation-delay:.9s}.lights i:nth-child(5){animation-delay:1.2s}
+@keyframes go{0%,70%{opacity:1}75%,100%{opacity:.15}}
+h1{font:italic 800 clamp(58px,12vw,128px)/.9 'Barlow Condensed',Impact,sans-serif}h1 span{color:var(--red)}
+.hero p{max-width:520px;color:var(--mut);margin-top:18px}
+.kerb{height:12px;background:repeating-linear-gradient(115deg,var(--red) 0 34px,var(--tx) 34px 68px)}
+</style>
+<nav><div class="w"><div class="logo">Lights<b>Out</b></div><div><a href="#posts">Posts</a><a href="#standings">Standings</a><a href="#favorites">My corner</a></div></div></nav>
+<header class="w hero">
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<h1>Life at<br><span>full throttle</span></h1>
+<p>Hi, I'm Krys. This is where I write about Formula 1: the races, the drama, the drivers and everything I love about it.</p>
+</header>
+<div class="kerb"></div>
+
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button,.tabs button{background:none;border:1px solid var(--line);color:var(--mut);padding:7px 16px;border-radius:30px}
+button[aria-pressed=true]{background:var(--tx)!important;color:var(--bg)!important;border-color:var(--tx)!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:start}
+article{background:var(--card);border-top:4px solid var(--c);border-radius:6px;padding:22px}
+article small{color:var(--mut);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+article h3{font-size:32px;margin:8px 0 10px}summary{cursor:pointer;color:var(--c);font-weight:600;margin-top:10px}details p{margin-top:10px}
+</style>
+<main class="w">
+<section id="posts"><h2>Latest posts</h2>
+<div class="filters"><button data-f="all" aria-pressed="true">All</button><button data-f="race" aria-pressed="false">Races</button><button data-f="season" aria-pressed="false">Season</button></div>
+<div class="grid">
+<article data-t="race" style="--c:#4d7cff"><small>Race · Abu Dhabi · Dec 6, 2026</small><h3>Verstappen steals the finale</h3><p>The title was Antonelli's story, but the last race still had a sting in its tail.</p>
+<details><summary>Read post</summary><p>Isack Hadjar started on pole, yet the win went to Max Verstappen. From fourth on the grid, he got past Oscar Piastri with just one lap to spare. Piastri took second and Antonelli third. What a way to close the year.</p></details></article>
+<article data-t="season" style="--c:#2ee6c5"><small>Season · Champion</small><h3>Kimi, world champion at 20</h3><p>A new name on the trophy, and the youngest champion the sport has ever had.</p>
+<details><summary>Read post</summary><p>Andrea Kimi Antonelli finished on 442 points with 10 wins, 101 points ahead of Verstappen. Mercedes took the teams' title too, in the first season of the new rules.</p></details></article>
+<article data-t="season" style="--c:#ff8a1f"><small>Season · Teams</small><h3>One point. Just one.</h3><p>Red Bull and McLaren fought for third place until after the flag.</p>
+<details><summary>Read post</summary><p>A five-second penalty for Lando Norris in Abu Dhabi changed the maths: Red Bull ended on 485 points and McLaren on 484. This is why every position matters.</p></details></article>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;margin-bottom:14px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td{padding:10px 6px;border-bottom:1px solid var(--line)}td:first-child{width:40px;font:italic 800 22px 'Barlow Condensed',sans-serif;color:var(--red)}td:last-child{text-align:right;font-weight:600}
+.note{color:var(--mut);font-size:13px;margin-top:10px}
+</style>
+<section id="standings"><h2>2026 final standings</h2>
+<div class="tabs"><button data-s="d" aria-pressed="true">Drivers (top 10)</button><button data-s="c" aria-pressed="false">Teams</button></div>
+<table><tbody id="tb"></tbody></table>
+<p class="note">Source: <a href="https://grandepremio.com/en/f1/f1-2026-final-standings-full-drivers-and-constructors-championships-after-abu-dhabi-gp/">Grande Prêmio</a>, after the Abu Dhabi GP.</p></section>
+
+<style>
+.fav{border:2px dashed var(--line);border-radius:6px;padding:20px}.fav h3{font-size:24px;color:var(--mut)}.fav p{margin-top:8px}
+footer{margin-top:70px;padding:26px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+</style>
+<section id="favorites"><h2>My corner</h2>
+<div class="grid">
+<div class="fav"><h3>Favorite driver</h3><p>Coming soon…</p></div>
+<div class="fav"><h3>Favorite team</h3><p>Coming soon…</p></div>
+<div class="fav"><h3>The moment that hooked me</h3><p>Coming soon…</p></div>
+</div></section>
+</main>
+<footer><div class="w">Lights Out · A fan blog by Krys. Not affiliated with Formula 1, the FIA or any team.</div></footer>
+<script>
+const S={d:[["Kimi Antonelli",442],["Max Verstappen",341],["George Russell",294],["Lando Norris",284],["Lewis Hamilton",283],["Charles Leclerc",262],["Oscar Piastri",200],["Isack Hadjar",130],["Liam Lawson",91],["Pierre Gasly",54]],
+c:[["Mercedes",736],["Ferrari",545],["Red Bull",485],["McLaren",484],["Racing Bulls",116],["Alpine",89],["Haas",32],["Audi",29],["Williams",16],["Aston Martin",7],["Cadillac",0]]};
+const show=k=>tb.innerHTML=S[k].map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${r[1]} pts</td></tr>`).join('');
+const press=(sel,b)=>document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{press('[data-s]',b);show(b.dataset.s)});
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{press('[data-f]',b);document.querySelectorAll('article').forEach(a=>a.hidden=b.dataset.f!=='all'&&a.dataset.t!==b.dataset.f)});
+show('d');
+</script>
+</body>
+</html>
