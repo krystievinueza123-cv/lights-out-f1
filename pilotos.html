@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pilotos 2026 — Lights Out</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.pcard{background:linear-gradient(180deg,#1b1d23,#121317);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.pcard .pic{height:150px;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 100%,color-mix(in srgb,var(--c) 40%,#0b0c0e),#0b0c0e 78%);color:var(--c)}
+.pcard .pic svg{height:88px;width:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.pcard .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pcard .pos{position:absolute;left:12px;top:8px;font:italic 800 40px/1 'Barlow Condensed',sans-serif;color:#fff;opacity:.9;z-index:2}
+.pcard .b{padding:16px 18px 18px}
+.pcard h3{font-size:28px}.pcard .eq{color:var(--c);font-weight:600;margin-top:4px}
+.pcard .meta{color:var(--mut);font-size:14px;margin-top:4px}
+.pcard dl{margin-top:12px;font-size:15px}.pcard dt{font:italic 800 15px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--red);margin-top:8px;letter-spacing:.04em}
+.pcard dd{margin:2px 0 0}.pcard .vacio{color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.tools input{background:#15171c;border:1px solid var(--line);color:var(--tx);padding:8px 16px;border-radius:30px;font:500 15px Barlow,sans-serif;min-width:220px}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="logo" href="index.html">Lights<b>Out</b></a><div><a href="index.html">← Inicio</a><a href="index.html#favorites">Mi rincón</a><a href="semanal.html">Semana a semana</a></div></div></nav>
+<header class="w" style="padding-top:44px">
+<h1 style="font-size:clamp(46px,9vw,96px)">Los <span>pilotos</span></h1>
+<p style="max-width:600px;color:var(--mut);margin-top:16px">Toda la parrilla de 2026, ordenada por su posición final en el campeonato, con lo que les gusta hacer fuera de la pista.</p>
+</header>
+<main class="w">
+<div class="tools" style="margin-top:34px"><input id="q" type="search" placeholder="Buscar piloto…" aria-label="Buscar piloto"><span id="teams" class="filters" style="margin:0"></span></div>
+<div class="grid" id="pg"><p class="note">Cargando…</p></div>
+<p class="note">Puntos y posiciones: <a href="https://grandepremio.com/en/f1/f1-2026-final-standings-full-drivers-and-constructors-championships-after-abu-dhabi-gp/">Grande Prêmio</a>, tras el GP de Abu Dabi. Pasatiempos: reportajes de <a href="https://www.formula1.com">Formula1.com</a>. Los cascos son ilustraciones originales con el color de cada equipo.</p>
+</main>
+<footer><div class="w">Lights Out · Un blog de fan hecho por Krys. No está afiliado a la Fórmula 1, la FIA ni a ningún equipo.</div></footer>
+<script src="app.js"></script>
+<script>
+let all=[],team="Todos",txt="";
+function card(p){
+ const c=mk("div","pcard");c.style.setProperty("--c",p.color);
+ const pic=mk("div","pic"),svg=icon("helmet");pic.append(svg,mk("span","pos",p.pos));
+ if(p.foto){const im=document.createElement("img");im.src=p.foto;im.alt=p.nombre;im.hidden=true;im.onload=()=>{im.hidden=false;svg.style.display="none"};im.onerror=()=>im.remove();pic.appendChild(im)}
+ const b=mk("div","b");b.append(mk("h3","",p.nombre),mk("p","eq",p.equipo),mk("p","meta",p.pais+" · "+p.pts+" pts"));
+ const dl=mk("dl");
+ dl.append(mk("dt","","Pasatiempos"),mk("dd",p.pasatiempos?"":"vacio",p.pasatiempos||"Por completar"));
+ if(p.colorFavorito)dl.append(mk("dt","","Color favorito"),mk("dd","",p.colorFavorito));
+ b.appendChild(dl);c.append(pic,b);return c;
+}
+function draw(){
+ pg.textContent="";
+ all.filter(p=>(team==="Todos"||p.equipo===team)&&p.nombre.toLowerCase().includes(txt)).forEach(p=>pg.appendChild(card(p)));
+ if(!pg.children.length)pg.appendChild(mk("p","note","No hay pilotos con ese filtro."));
+}
+fetch("pilotos.json").then(r=>r.json()).then(l=>{
+ all=l;["Todos",...new Set(l.map(p=>p.equipo))].forEach((t,i)=>{const b=mk("button","",t);b.setAttribute("aria-pressed",i===0);b.onclick=()=>{press("#teams button",b);team=t;draw()};teams.appendChild(b)});
+ q.oninput=()=>{txt=q.value.trim().toLowerCase();draw()};draw();
+}).catch(()=>{pg.innerHTML='<p class="note">No se pudieron cargar los pilotos.</p>'});
+</script>
+</body>
+</html>

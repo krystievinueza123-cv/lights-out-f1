@@ -35,3 +35,7 @@ Mientras no existan, se ven las ilustraciones.
 ## Mi rincón
 
 El texto de las tres tarjetas (Hamilton, Ferrari y los motores) está en `rincon.json`. Cada tarjeta tiene `secciones` con un `titulo` y un `texto`. Para cambiar algo, edita el texto entre comillas; para añadir una sección, copia un bloque `{ "titulo": ..., "texto": ... }`. Las secciones "Lo que me gusta..." y "Por qué me enganchan" son borradores: cámbialas por tus propias palabras.
+
+## Pilotos (página `pilotos.html`)
+
+Los datos están en `pilotos.json`. Cada piloto tiene `pasatiempos` y `colorFavorito`. El color favorito está vacío a propósito: si escribes uno, aparece en la tarjeta. Para poner fotos, sube a la carpeta `img/pilotos/` una foto (tuya o con licencia) con el apellido en minúsculas y sin tildes, por ejemplo `img/pilotos/hamilton.jpg`, y la tarjeta la muestra sola.
